@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sound Downloader</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Sound Downloader</h1>
+      <span id="status-count">0 files found</span>
+    </header>
+    
+    <div class="controls">
+      <button id="scan-btn" class="secondary-btn">Rescan Page</button>
+      <button id="download-btn" class="primary-btn" disabled>Download Selected</button>
+    </div>
+
+    <div class="select-controls">
+      <label><input type="checkbox" id="select-all"> Select All</label>
+    </div>
+
+    <ul id="file-list" class="file-list">
+      <!-- Files will be injected here -->
+      <li class="empty-state">Scanning for audio...</li>
+    </ul>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
