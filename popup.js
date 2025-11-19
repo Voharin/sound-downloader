@@ -108,12 +108,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const selected = document.querySelectorAll('.file-checkbox:checked');
         selected.forEach(cb => {
             const url = cb.dataset.url;
-            // Simple filename sanitization
-            let filename = cb.dataset.filename.replace(/[^a-zA-Z0-9._-]/g, '_');
+            let filename = cb.dataset.filename;
+
+            // Sanitize but allow spaces
+            // Remove characters that are invalid in file systems
+            filename = filename.replace(/[<>:"/\\|?*]/g, '_');
+
+            // Ensure it has an extension
             if (!filename.match(/\.(mp3|wav|ogg|m4a|aac|flac)$/i)) {
-                // Try to guess extension from URL or default to mp3 if unknown
                 const ext = url.split('.').pop().split('?')[0];
-                if (ext && ext.length < 5) {
+                if (ext && ext.length < 5 && ext.match(/^[a-z0-9]+$/i)) {
                     filename += `.${ext}`;
                 } else {
                     filename += '.mp3';
